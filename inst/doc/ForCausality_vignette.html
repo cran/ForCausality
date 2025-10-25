@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>ForCausality: A Curated Collection of Causal Inference Datasets and Tools</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">ForCausality: A Curated Collection of
+Causal Inference Datasets and Tools</h1>
+
+
+
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(ForCausality)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="co">#&gt; Anexando pacote: &#39;dplyr&#39;</span></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="co">#&gt; Os seguintes objetos são mascarados por &#39;package:stats&#39;:</span></span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="co">#&gt;     filter, lag</span></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a><span class="co">#&gt; Os seguintes objetos são mascarados por &#39;package:base&#39;:</span></span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a><span class="co">#&gt;     intersect, setdiff, setequal, union</span></span></code></pre></div>
+<div id="introduction" class="section level1">
+<h1>Introduction</h1>
+<p>The <code>ForCausality</code> package provides a curated and
+comprehensive collection of datasets designed for <strong>causal
+inference research</strong>. It brings together data from diverse
+domains such as <strong>clinical trials, cancer studies, epidemiological
+surveys, environmental exposures, and health-related observational
+studies</strong>.</p>
+<p>The package includes a wide range of data types, covering
+<strong>treatment outcomes, risk factors, survival data, case-control
+studies, and exposure assessments</strong>. These datasets enable
+researchers and students to perform <strong>causal analysis, risk
+evaluation, and advanced statistical modeling</strong>, supporting both
+applied work and methodological development in causal inference.</p>
+<div id="dataset-suffixes" class="section level2">
+<h2>Dataset Suffixes</h2>
+<p>Each dataset in the <code>ForCausality</code> package uses a
+<code>suffix</code> to denote the type of R object:</p>
+<ul>
+<li><code>_df</code>: A data frame</li>
+</ul>
+</div>
+<div id="example-datasets" class="section level2">
+<h2>Example Datasets</h2>
+<p>Below are selected example datasets included in the
+<code>ForCausality</code> package:</p>
+<ul>
+<li><p><code>Colon_df</code>: Chemotherapy for Stage B/C colon
+cancer</p></li>
+<li><p><code>Stroke_df</code>: Fictional ischemic stroke data case
+control data with risk factors, exposures and confounders</p></li>
+<li><p><code>Pph_df</code>: An external control trial of treatments for
+post-partum hemorrhage</p></li>
+</ul>
+</div>
+<div id="data-visualization-with-colon-data" class="section level2">
+<h2>Data Visualization with Colon Data</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="co"># Summarize the number of patients per treatment group</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>colon_summary <span class="ot">&lt;-</span> Colon_df <span class="sc">%&gt;%</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>  <span class="fu">group_by</span>(rx) <span class="sc">%&gt;%</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">count =</span> <span class="fu">n</span>())</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co"># Create a simple bar chart</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="fu">ggplot</span>(colon_summary, <span class="fu">aes</span>(<span class="at">x =</span> rx, <span class="at">y =</span> count, <span class="at">fill =</span> rx)) <span class="sc">+</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">&quot;identity&quot;</span>) <span class="sc">+</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Number of Patients by Treatment Group&quot;</span>,</span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Treatment Group&quot;</span>,</span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;Number of Patients&quot;</span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a>  <span class="fu">guides</span>(<span class="at">fill =</span> <span class="st">&quot;none&quot;</span>)  <span class="co"># Hide the legend since x-axis already shows groups</span></span></code></pre></div>
+<p><img src="data:image/png;base64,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" alt="Bar chart showing the number of patients by treatment group in the Colon_df dataset" width="100%" /></p>
+</div>
+<div id="conclusion" class="section level2">
+<h2>Conclusion</h2>
+<p>The <code>ForCausality</code> package provides a well-curated
+collection of datasets specifically tailored for <strong>causal
+inference research</strong>. It integrates data from clinical trials,
+cancer studies, epidemiological surveys, environmental exposures, and
+health-related observational studies.</p>
+<p>By offering structured and documented datasets, the package
+facilitates <strong>causal analysis, risk assessment, and advanced
+statistical modeling</strong>, serving as a valuable resource for
+researchers, educators, and students interested in causal inference.</p>
+<p>For detailed information and full documentation of each dataset,
+please refer to the reference manual and help files included within the
+package.</p>
+<div class="tocify-extend-page" data-unique="tocify-extend-page" style="height: 0;">
+
+</div>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
